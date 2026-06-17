@@ -1,0 +1,11 @@
+{
+  presets: [
+  ["@babel/preset-env", {
+    useBuiltIns: "usage", // or "entry"
+    corejs: 3,
+    "targets":  {
+                    "browsers":  [">0.25%",  "ie >= 11"]
+                }
+  }]
+]
+}

@@ -1,0 +1,9 @@
+db.sqlite3
+ca.crt
+liste_eleves.csv
+node_modules/
+package-lock.json
+backups/
+__pycache__/
+*~
+.venv/

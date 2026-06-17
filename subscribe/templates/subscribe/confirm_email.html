@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title></title>
+  </head>
+  <body>
+    <h3>Confirmation de votre pré-inscription</h3>
+    <p>
+      Votre pré-inscription a bien été enregistrée.
+    </p>
+    <p>
+      L'inscription ne sera <strong>valable</strong> qu'après la signature du document d'inscription à l'école !
+    </p>
+    <p>
+      En vous remerciant de l’intérêt que vous portez à notre école, je vous prie d’agréer nos salutations distinguées.
+    </p>
+    <p>Cordialement,</p>
+    <p>L'Institut Don Bosco</p>
+    <hr>
+    <h4>Vos informations</h4>
+    <h5>Élève</h5>
+    <ul>
+      <li>Nom et prénom : {{ subscription.student.last_name }} {{ subscription.student.first_name }}</li>
+      <li>Genre : {{ subscription.student_info.gender }}</li>
+      <li>Date de naissance : {{ subscription.student_info.birth_date }}</li>
+      <li>Lieu de naissance : {{ subscription.student_info.birth_place }}</li>
+      <li>Pays de naissance : {{ subscription.student_info.birth_country_obj.country }}</li>
+      <li>Numéro de carte d'identité : {{ subscription.student_info.identity_id }}</li>
+      <li>Numéro national : {{ subscription.student_info.national_id }}</li>
+      <li>Date de validité de la carte d'identité : {{ subscription.student_info.validity_id }}</li>
+      <li>Autre document d'identité : {{ subscription.student_info.other_id_document }}</li>
+      <li>Nationalité : {{ subscription.student.nationality }}</li>
+      <li>Téléphone domicile : {{ subscription.student.phone_home }}</li>
+      <li>GSM : {{ subscription.student.mobile_phone }}</li>
+      <li>Courriel : {{ subscription.student.email }}</li>
+      <li>Adresse : {{ subscription.student.address.street }} {{ subscription.student.address.street_number }} – {{ subscription.student.address.postal_code }} {{ subscription.student.address.municipality }}</li>
+    </ul>
+    <h5>Option choisie</h5>
+    <ul>
+        <li>Année scolaire : {{ subscription.scholar_year }}</li>
+        <li>Année d'étude : {{ subscription.study_year }}</li>
+        {% if subscription.study_option.form %}<li>Forme : {{ subscription.study_option.form.form }}</li>{% endif %}
+        {% if subscription.study_option.channel %}<li>Filière : {{ subscription.study_option.channel.channel }}</li>{% endif %}
+        <li>Option : {{ subscription.study_option.option }}</li>
+        {% if subscription.additional_option %}
+        <li>Choix supplémentaire : {{ subscription.additional_option.additional_option }}</li>
+        {% endif %}
+    </ul>
+    {% if subscription.father %}
+    <h5>Père</h5>
+    <ul>
+      <li>Nom et prénom : {{ subscription.father.last_name }} {{ subscription.father.first_name }}</li>
+      <li>Nationalité : {{ subscription.father.nationality }}</li>
+      <li>Téléphone domicile : {{ subscription.father.phone_home }}</li>
+      <li>Téléphone au travail : {{ subscription.father.phone_work }}</li>
+      <li>GSM : {{ subscription.father.mobile_phone }}</li>
+      <li>Courriel : {{ subscription.father.email }}</li>
+      <li>Adresse : {{ subscription.father.address.street }} {{ subscription.father.address.street_number }} – {{ subscription.father.address.postal_code }} {{ subscription.father.address.municipality }}</li>
+    </ul>
+    {% endif %}
+    {% if subscription.mother %}
+    <h5>Mère</h5>
+    <ul>
+      <li>Nom et prénom : {{ subscription.mother.last_name }} {{ subscription.mother.first_name }}</li>
+      <li>Nationalité : {{ subscription.mother.nationality }}</li>
+      <li>Téléphone domicile : {{ subscription.mother.phone_home }}</li>
+      <li>Téléphone au travail : {{ subscription.mother.phone_work }}</li>
+      <li>GSM : {{ subscription.mother.mobile_phone }}</li>
+      <li>Courriel : {{ subscription.mother.email }}</li>
+      <li>Adresse : {{ subscription.mother.address.street }} {{ subscription.mother.address.street_number }} – {{ subscription.mother.address.postal_code }} {{ subscription.mother.address.municipality }}</li>
+    </ul>
+    {% endif %}
+    {% if subscription.other_responsible %}
+    <h5>{{ subscription.responsible }}</h5>
+    <ul>
+      <li>Nom et prénom : {{ subscription.other_responsible.last_name }} {{ subscription.other_responsible.first_name }}</li>
+      <li>Nationalité : {{ subscription.other_responsible.nationality }}</li>
+      <li>Téléphone domicile : {{ subscription.other_responsible.phone_home }}</li>
+      <li>Téléphone au travail : {{ subscription.other_responsible.phone_work }}</li>
+      <li>GSM : {{ subscription.other_responsible.mobile_phone }}</li>
+      <li>Courriel : {{ subscription.other_responsible.email }}</li>
+      <li>Adresse : {{ subscription.other_responsible.address.street }} {{ subscription.other_responsible.address.street_number }} – {{ subscription.other_responsible.address.postal_code }} {{ subscription.other_responsible.address.municipality }}</li>
+    </ul>
+    {% endif %}
+    <h5>Dernière école fréquenté</h5>
+    <ul>
+      <li>{{ subscription.last_school.name }}</li>
+      <li>{{ subscription.last_school.address.street }} {{ subscription.last_school.address.street_number }} – {{ subscription.last_school.address.postal_code }} {{ subscription.last_school.address.municipality }}</li>
+      <li>L'élève a-t-il été exclu ? {% if subscription.last_school.excluded %}Oui{% else %}Non{% endif %}</li>
+    </ul>
+    <h5>Passé scolaire</h5>
+    <ul>
+    {% for past_year in subscription.pastyearmodel_set.all %}
+      <li>{{ past_year.scholar_year }}: {{ past_year.study_year_display }} ({{ past_year.get_certificate_display }}) – {% if past_year.foreign_country %}À l'étranger : {% endif %}{{ past_year.scholar_establishment }}</li>
+    {% endfor %}
+    </ul>
+    <h5>Famille</h5>
+    <ul>
+    {% for child in subscription.otherchildmodel_set.all %}
+      <li>{{ child.first_name }} {{ child.last_name }} ({{ child.student_class }}/{{ child.birth_date }})</li>
+    {% endfor %}
+    </ul>
+    {% if subscription.health_comment  %}
+    <h5>Santé</h5>
+    <ul>
+      <li>{{ subscription.health_comment }}</li>
+    </ul>
+    {% endif %}
+    <h5>Autres informations</h5>
+    <ul>
+      {% if subscription.integration %}<li>L'élève est en intégration.</li>{% endif %}
+      {% if subscription.speech_therapist %}<li>L'élève est suivi par un logopède.</li>{% endif %}
+      {% if subscription.old_student %}<li>L'élève est un ancien élève.</li>{% endif %}
+    </ul>
+  </body>
+</html>

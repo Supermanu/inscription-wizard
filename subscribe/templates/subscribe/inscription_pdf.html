@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ subscription.student.first_name }} {{ subscription.student.last_name }}</title>
+  </head>
+  <body>
+    <style>
+        body {
+            font-size: 90%;
+        }
+        .third {
+            width: 40%;
+            text-align: center;
+        }
+        dl {
+            display: flex;
+            flex-flow: row wrap;
+        }
+        dt {
+            flex-basis: 35%;
+            padding: 4px 10px;
+            text-align: right;
+            color: #333;
+        }
+        dd {
+            flex-basis: 65%;
+            flex-grow: 1;
+            margin: 0;
+            padding: 4px 4px;
+            border-bottom: 1px dotted #333;
+            font-weight: bold;
+        }
+        .columns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .nobreak {
+          page-break-inside: avoid;
+        }
+
+        .tocheck li:before
+        {
+            content: "\2610";
+            margin-right:5px;
+        }
+        .tocheck li {
+            list-style-type: none;
+        }
+    </style>
+    <p style="font: 0.8em sans-serif;">
+      Institut Don Bosco
+      Avenue du Val d’Or, 90 D
+      1150  Bruxelles
+      Formulaire créé le : {{ subscription.datetime_creation|date:"d/m/Y" }}<br />
+      Document imprimé le : {% now "d/m/Y" %}
+      {% if subscription.from_user %}
+        <br />Accompagné par : {{ subscription.from_user }}
+      {% endif %}
+    </p>
+    <h2>Élève</h2>
+    <h4>{{ subscription.scholar_year }}</h4>
+    <dl>
+      <dt>Nom</dt>
+      <dd> {{ subscription.student.last_name }}</dd>
+      <dt>Prénom</dt>
+      <dd>{{ subscription.student.first_name }}</dd>
+      <dt>Genre</dt>
+      <dd>{{ subscription.student_info.gender }}</dd>
+      <dt>Date de naissance</dt>
+      <dd> {{ subscription.student_info.birth_date }}</dd>
+      <dt>Lieu de naissance</dt>
+      <dd> {{ subscription.student_info.birth_place }}</dd>
+      <dt>Pays de naissance</dt>
+      <dd> {{ subscription.student_info.birth_country_obj.acronym }}</dd>
+      <dt>Numéro de carte d'identité</dt>
+      <dd> {{ subscription.student_info.identity_id }}</dd>
+      <dt>Date de validité</dt>
+      <dd> {{ subscription.student_info.validity_id }}</dd>
+      <dt>Numéro national</dt>
+      <dd> {{ subscription.student_info.national_id }}</dd>
+      <dt>Autre document d'identité</dt>
+      <dd> {{ subscription.student_info.other_id_document }}</dd>
+      <dt>Nationalité</dt>
+      <dd> {{ subscription.student.nationality }}</dd>
+      <dt>Téléphone domicile</dt>
+      <dd> {{ subscription.student.phone_home }}</dd>
+      <dt>GSM</dt>
+      <dd> {{ subscription.student.mobile_phone }}</dd>
+      <dt>Courriel</dt>
+      <dd> {{ subscription.student.email }}</dd>
+      <dt>Adresse</dt>
+      <dd> {{ subscription.student.address.street }} {{ subscription.student.address.street_number }}{% if subscription.student.address.box_number %} boîte {{ subscription.student.address.box_number }} {% endif %}– {{ subscription.student.address.postal_code }} {{ subscription.student.address.municipality }}</dd>
+    </dl>
+    <h3 class="third">Option choisie</h3>
+    <dl>
+        <dt>Année</dt>
+        <dd> {{ subscription.study_year }} ({{ subscription.scholar_year }})</dd>
+        {% if subscription.study_option.form %}<dt>Forme</dt>
+        <dd> {{ subscription.study_option.form.form }}</dd>{% endif %}
+        {% if subscription.study_option.channel %}<dt>Filière</dt>
+        <dd> {{ subscription.study_option.channel.channel }}</dd>{% endif %}
+        <dt>Option</dt>
+        <dd> {{ subscription.study_option.option }}</dd>
+        {% if subscription.additional_option %}
+        <dt>Choix supplémentaire</dt>
+        <dd>{{ subscription.additional_option.additional_option }}</dd>
+        {% endif %}
+    </dl>
+    {% if subscription.father %}
+    <h2>
+      Père
+      {% if subscription.responsible == "father" %}
+      (responsable de l'élève)
+      {% endif %}
+    </h2>
+
+    <dl>
+      <dt>Nom et prénom</dt>
+        <dd> {{ subscription.father.last_name }} {{ subscription.father.first_name }}</dd>
+      <dt>Nationalité</dt>
+        <dd> {{ subscription.father.nationality }}</dd>
+      <dt>Téléphone domicile</dt>
+        <dd> {{ subscription.father.phone_home }}</dd>
+      <dt>Téléphone au travail</dt>
+        <dd> {{ subscription.father.phone_work }}</dd>
+      <dt>GSM</dt>
+        <dd> {{ subscription.father.mobile_phone }}</dd>
+      <dt>Courriel</dt>
+        <dd> {{ subscription.father.email }}</dd>
+      <dt>Adresse</dt>
+        <dd> {{ subscription.father.address.street }} {{ subscription.father.address.street_number }}{% if subscription.father.address.box_number %} boîte {{ subscription.father.address.box_number }}{% endif %} – {{ subscription.father.address.postal_code }} {{ subscription.father.address.municipality }}</dd>
+    </dl>
+    {% endif %}
+    {% if subscription.mother %}
+    <h2>
+      Mère
+      {% if subscription.responsible == "mother" %}
+      (responsable de l'élève)
+      {% endif %}
+    </h2>
+    <dl>
+      <dt>Nom et prénom</dt>
+        <dd> {{ subscription.mother.last_name }} {{ subscription.mother.first_name }}</dd>
+      <dt>Nationalité</dt>
+        <dd> {{ subscription.mother.nationality }}</dd>
+      <dt>Téléphone domicile</dt>
+        <dd> {{ subscription.mother.phone_home }}</dd>
+      <dt>Téléphone au travail</dt>
+        <dd> {{ subscription.mother.phone_work }}</dd>
+      <dt>GSM</dt>
+        <dd> {{ subscription.mother.mobile_phone }}</dd>
+      <dt>Courriel</dt>
+        <dd> {{ subscription.mother.email }}</dd>
+      <dt>Adresse</dt>
+        <dd> {{ subscription.mother.address.street }} {{ subscription.mother.address.street_number }}{% if subscription.mother.address.box_number %} boîte {{ subscription.mother.address.box_number }}{% endif %} – {{ subscription.mother.address.postal_code }} {{ subscription.mother.address.municipality }}</dd>
+    </dl>
+    {% endif %}
+    {% if subscription.other_responsible %}
+    <h2>{{ subscription.responsible }} (responsable de l'élève)</h2>
+    <dl>
+      <dt>Nom et prénom</dt>
+        <dd> {{ subscription.other_responsible.last_name }} {{ subscription.other_responsible.first_name }}</dd>
+      <dt>Nationalité</dt>
+        <dd> {{ subscription.other_responsible.nationality }}</dd>
+      <dt>Téléphone domicile</dt>
+        <dd> {{ subscription.other_responsible.phone_home }}</dd>
+      <dt>Téléphone au travail</dt>
+        <dd> {{ subscription.other_responsible.phone_work }}</dd>
+      <dt>GSM</dt>
+        <dd> {{ subscription.other_responsible.mobile_phone }}</dd>
+      <dt>Courriel</dt>
+        <dd> {{ subscription.other_responsible.email }}</dd>
+      <dt>Adresse</dt>
+        <dd> {{ subscription.other_responsible.address.street }} {{ subscription.other_responsible.address.street_number }}{% if subscription.other_responsible.address.box_number %} boîte {{ subscription.other_responsible.address.box_number }}{% endif %} – {{ subscription.other_responsible.address.postal_code }} {{ subscription.other_responsible.address.municipality }}</dd>
+    </dl>
+    {% endif %}
+    <div class="nobreak">
+      <h3>Dernière école fréquenté</h3>
+      <ul>
+      <li>{{ subscription.last_school.name }} –
+      {% if subscription.last_school.foreign_school %}
+      École étrangère
+      {% else %}
+      {{ subscription.last_school.address.street }} {{ subscription.last_school.address.street_number }}{% if subscription.last_school.address.box_number %} boîte {{ subscription.last_school.address.box_number }}{% endif %} – {{ subscription.last_school.address.postal_code }} {{ subscription.last_school.address.municipality }}</li>
+      {% endif %}
+      <li>L'élève a-t-il été exclu ? {% if subscription.last_school.excluded %}Oui{% else %}Non{% endif %}</li>
+      </ul>
+    </div>
+    <div class="nobreak">
+      <h3>Passé scolaire</h3>
+      <ul>
+      {% for past_year in subscription.pastyearmodel_set.all %}
+      <li>{{ past_year.scholar_year }}: {{ past_year.study_year_display }} ({{ past_year.get_certificate_display }}) – {% if past_year.foreign_country %}À l'étranger
+          {% endif %}{{ past_year.scholar_establishment }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+    <div>
+      {% if subscription.otherchildmodel_set.all %}
+      <h3>Famille</h3>
+      <ul>
+      {% for child in subscription.otherchildmodel_set.all %}
+      <li>{{ child.first_name }} {{ child.last_name }} ({{ child.student_class }}/{{ child.birth_date }})</li>
+      {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <div>
+      <h3>Santé et autres informations</h3>
+      <ul>
+        {% if subscription.health_comment %}<li>{{ subscription.health_comment }}</li>{% endif %}
+        {% if subscription.integration %}<li>L'élève est en intégration.</li>{% endif %}
+        {% if subscription.learning_trouble %}<li>L'élève a un trouble d'apprentissage.</li>{% endif %}
+        {% if subscription.trouble_response %}<li>L'élève a des aménagements raisonnables.</li>{% endif %}
+        {% if subscription.fle_needed %}<li>L'élève a besoin de cours de FLE.</li>{% endif %}
+        {% if subscription.old_student %}<li>L'élève est un ancien élève.</li>{% endif %}
+      </ul>
+    <div>
+    <h4>Conservation des documents</h4>
+    <p style="text-align: justify;">
+      L'inspection doit pouvoir constater que le programme des cours a effectivement été suivi et que l'élève a réellement poursuivi ses études avec fruit.
+      Les pièces justificatives nécessaires à l'exercice du contrôle de l'inspection doivent être conservées pour toutes les années scolaires par l'élève et ses parents avec le plus grand soin (en particulier le journal de classe les cahiers, les travaux écrits, tels les devoirs, compositions, exercies faits en classe ou à domicile, rapports de laboratoire, carnets d'atelier, rapports de stage, etc).
+      jusqu'à la réception du document officiel du diplôme de fin d'étude c'est-à-dire l'année scolaire qui suit la sortie de l'établissement.
+      <br>
+      <strong>L'école ne pourrait être tenue responsable d'un refus de validation du diplôme par la Communauté française si l'étudiant ne pouvait fournir dans les délais les documents en ordre.</strong>
+    </p>
+    <h4>La santé à l'école</h4>
+    <p style="text-align: justify;">
+      La promotion de la santé à l'école (PSE) est obligatoire et gratuite. <br>
+      Ce service est rendu par le centre PMS : Centre PMS libre de Woluwe, département A, Clos Chapelle aux Champs, 30-48, boîte 3048, 1200 BRUXELLES (Tél. 02.764.30.57);<br>
+      Et par le service PSE : Centre de santé U.C.L., clos Chapelle aux Champs, 30-39, 1200 BRUXELLES (Tel. 02.764.30.84).<br>
+      En cas de refus des parents ou de la personne responsable de faire examiner le jeune par le service PSE, ceux-ci sont tenus de faire procéder au bilan de santé individuel par un autre service. Le médecin qui a procédé au bilan de santé de l'élève communique ses conclusions aux parents ou à la personne responsable en font la demande. A défaut de se conformer à ces dispositions, les parents ou la personne responsable peuvent être punis d'une amende et d'un emprisonnement, conformément à l'article 29 du Décret du 20 décembre 2001.
+      <br>
+      <strong>
+        Les parents ou le responsable de l'élève ont l'obligation d'avertir de la Direction de l'école lorsque leur enfant est atteint d'une infection grave susceptible d'être transmise à d'autres élèves ou membres du personnel de l'Institut (Tel. 02.771.01.02).
+      </strong>
+    </p>
+    <div class="nobreak">
+    <p style="text-align: justify;margin-top:10%">
+        Nous marquons notre accord avec le projet éducatif et pédagogique, avec le projet d'établissement, avec le règlement d'ordre intérieur et avec le règlement des études.
+        Ces documents sont disponibles sur le site de l'école (https://www.idbbxl.com/documents/).
+    </p>
+    <p>Fait le {% now "d/m/y" %}.</p>
+    <div class="columns">
+        <p><strong>Signature de l'élève</strong></p>
+        <p><strong>Signature du responsable</strong></p>
+    </div>
+    </div>
+
+    <h2 style="page-break-before: always">Documents à fournir fin juin pour que l’inscription devienne définitive</h2>
+
+    <h3>Pour les 1C</h3>
+    <div class="tocheck">
+      <ul>
+      <li>Photocopie de la carte d’identité de l’élève                                                            </li>
+      <li>CEB (seulement si vient des études primaires)                                                           </li>
+      <li>Attestation d’orientation (seulement si vient de 1D)                                                    </li>
+      <li>Bulletin (seulement si vient de 1D)                                                                     </li>
+      <li>Attestation de suivi de langue moderne (seulement si vient des études primaires)                        </li>
+      <li>Avis motivé du PMS pour le retour dans l’enseignement ordinaire (si vient de l’enseignement spécialisé) </li>
+      <li>Demande d’autorisation de changement d’établissement (seulement si vient de 1D)                         </li>
+      </ul>
+
+      <h3>Pour les 1D</h3>
+      <ul>
+      <li>Photocopie de la carte d’identité de l’élève                                                                     </li>
+      <li>Attestation de fin d’études primaires                                                                            </li>
+      <li>Attestation de suivi de langue moderne (sauf si vient de l’enseignement spécialisé)                              </li>
+      <li>Avis motivé du PMS pour le retour dans l’enseignement ordinaire (seulement si vient de l’enseignement spécialisé)</li>
+      <li>Certificat linguistique                                                                                          </li>
+      </ul>                                                                                                                
+      <h3>Pour les 2èmes</h3>
+      <ul>
+      <li>Photocopie de la carte d’identité de l’élève                                                                     </li>
+      <li>Attestation d’orientation                                                                                        </li>
+      <li>Bulletin                                                                                                         </li>
+      <li>Demande d’autorisation de changement d’établissement                                                             </li>
+      <li>Avis motivé du PMS pour le retour dans l’enseignement ordinaire (seulement si vient de l’enseignement spécialisé)</li>
+      </ul>
+      <h3>Pour les 3-4-5-6-7</h3>
+      <ul>
+      <li>Photocopie de la carte d’identité de l’élève                                                                     </li>
+      <li>Attestation d’orientation                                                                                        </li>
+      <li>Bulletin                                                                                                         </li>
+      <li>Avis motivé du PMS pour le retour dans l’enseignement ordinaire (seulement si vient de l’enseignement spécialisé)</li>
+      </ul>
+    </div>
+
+    <h2 style="page-break-before: always">Droit à l’image et accès aux plateformes</h2>
+    <div style="font-weight: bold">
+      <p>Cher élève,</p>
+      <p>
+        Nous sollicitons ton consentement pour deux traitements particuliers de données à caractère personnel.
+        Ces traitements sont bien entendu envisagés dans le cadre d’activités liés à la scolarité.
+      </p>
+      <p>
+        Tu es totalement libre d’accorder ou non ce consentement et dispose, pour ces traitements particuliers,
+        des mêmes droits que ceux accordés pour tout traitement de données à caractère personnel.
+        Merci de te référer à notre déclaration de protection des données personnelles pour plus d’informations.
+      </p>
+      <p>
+        Si tu as des questions ou des remarques, n’hésite pas à contacter monsieur <em>vincent.guinchon@idbbxl.com</em>.
+      </p>
+      <p>
+        La direction
+      </p>
+    </div>
+    <h3>Droit à l'image</h3>
+    <p>
+      Dans le cadre de nos activités pédagogiques ou pour illustrer la vie de l’école,
+      nous sommes amenés à utiliser des photographies ou vidéos sur lesquelles tu es reconnaissable. 
+    </p>
+    <p>
+      Nous veillerons à ce que ces données ne soient pas utilisées à l’extérieur de l’école sans ton autorisation.
+      Les affichages éventuels seront limités aux parties privatives de notre établissement ou sur des supports
+      informatiques ou Web dont l’accès sera limité à des personnes dûment autorisées et appartenant à notre communauté éducative.
+    </p>
+    <p>
+      Nous nous efforçons de sensibiliser les jeunes et les membres du personnel à l’importance du respect du droit à l’image
+      qui implique notamment de s’abstenir de capturer l’image d’une personne si elle le refuse.
+    </p>
+    <p>
+      Par ailleurs, nous pourrions être amenés à utiliser ton image :<br>
+      • Sur notre site Internet, notre page Facebook,<br>
+      • Dans le petit journal de l’école,<br>
+      • Sur les photos de groupe affichées à l’entrée de notre école,<br>
+      • ….
+    </p>
+    <p>
+      Pour ce type de diffusion plus large, nous avons besoin de ton consentement.
+    </p>
+    <p>
+      Note qu’il ne sera en aucun cas question d’une diffusion à des fins commerciales
+      ou qui ne soit pas en lien avec les missions pédagogiques et éducatives d’une école et leur promotion.
+    </p>
+    <p style="font-weight: bold; border: 1px solid black; padding: 5px">
+      M…  ,<br>
+      ………………………………………………………….
+      autorise / n’autorise pas l’école à diffuser mon image sur les supports et dans les conditions détaillées dans la liste ci-dessus.
+      <br><br><br>
+      Nom, date et signature
+    </p>
+    <h3 style="page-break-before: always">Inscription de votre enfant sur une plateforme numérique</h3>
+    <p>
+      Dans le cadre de sa scolarité, votre enfant sera amené à utiliser des outils numériques en ligne.
+    </p>
+    <p>
+      La Belgique a fixé à 13 ans la majorité numérique pour les « services de l'information »,
+      c'est-à-dire la fourniture dématérialisée de services à distance.
+    </p>
+    <p>
+      Pour cette raison, nous devons obtenir l'autorisation parentale avant d'inscrire votre enfant
+      sur la plateforme numérique utilisée par l'école et lui permettre de l'utiliser.
+    </p>
+    <p>
+      Celle-ci permet une communication entre les enseignants et les élèves, en bon lien avec les parents, ainsi qu'un moyen de remise de travaux ou de documents.
+      Elle sera aussi utilisée en cas d'hybridation (cours dispensés en « présentiel » et ou en « distanciel »).
+      Elle pourrait être utilsée durant toute la scolarité des élèves dans notre école.
+    </p>
+    <p>
+      À défaut d'autorisation de votre part, vous serez invités par la direction à une rencontre afin de mettre en place ensemble des alternatives.
+    </p>
+    <p style="font-weight: bold; border: 1px solid black; padding: 5px">
+      Madame, Monsieur .............................................<br>
+      parents de ...........................................,<br>
+      élève en classe de ................ <br>
+      déclarent autoriser / ne pas autoriser l'école à créer un code d'accès (login, mot de passe et adresse mail)
+      pour leur enfant sur la ou les plateformes suivantes : IT School, Google Classroom.
+      Ces accès lui permettront d'accèder aux différents services de la plateforme pour
+      des finalités scolaires ou en relation directe avec la vie de son école.<br>
+      <br><br>
+      Nom, date et signature
+    </p>
+
+    <div style="page-break-before: always">
+      <img src="/static/frais_scolaire.png" style="width:110%"/>
+    </div>
+
+    <!--------------------------------------------------------------------------------------------------------------------------------------------------------->
+    <!--                                                        Déclaration linguistique                                                                     -->
+    <!--------------------------------------------------------------------------------------------------------------------------------------------------------->
+    
+    {% if subscription.foreign_language %}
+    <h2 style="page-break-before: always ; text-align:center">Déclaration linguistique</h2>
+    <div style="display:flex; width:100%">
+      <div style="padding-top:10px; flex-grow:1">
+        <div style="display:flex; align-items:center">
+          <div><h3 style="margin:0;">{{ subscription.student.last_name }}</h3></div>
+          <div style="text-align:right; flex-grow: 1">
+              {{ subscription.study_year }}
+              {{ subscription.study_option.form.form }}
+              {{ subscription.study_option.channel.channel }}
+              {{ subscription.study_option.classe }}</div>
+        </div>
+        <div style="display:flex; align-items:center">
+          <div><h3 style="margin:0;">{{ subscription.student.first_name }}</h3></div>
+          <div style="text-align:right; flex-grow: 1">Matricule : {{ matricule }}</div>
+        </div>
+        <div style="padding-top:20px;">Né le <span style="font-weight: bold;"> {{ subscription.student_info.birth_date | date:"d/m/Y"}} </span></div>
+        <div>Né à <span style="font-weight: bold;"> {{ subscription.student_info.birth_place }}</span></div>
+      </div>
+      <img src="/static/img/donbosco.png" style="width:80px; padding-left:50px;"/>
+    </div>
+
+    <div style="padding-top:50px;">
+      Le père de l'élève :
+      <dl>
+        <dt>Nom : </dt>
+        <dd> {{ subscription.father.last_name }}</dd>
+        <dt>Prénom : </dt>
+        <dd>{{ subscription.father.first_name }}</dd>
+        <dt>Date de naissance : </dt>
+        <dd>{{ subscription.father.birth_date | date:"d/m/Y" }}</dd>
+        <dt>Lieu de naissance : </dt>
+        <dd>{{ subscription.father.birth_place }}</dd>
+      </dl>
+    </div>
+    <div style="padding-top:50px;">
+      La mère de l'élève :
+      <dl>
+        <dt>Nom : </dt>
+        <dd> {{ subscription.mother.last_name }}</dd>
+        <dt>Prénom : </dt>
+        <dd>{{ subscription.mother.first_name }}</dd>
+        <dt>Date de naissance : </dt>
+        <dd>{{ subscription.mother.birth_date | date:"d/m/Y" }}</dd>
+        <dt>Lieu de naissance : </dt>
+        <dd>{{ subscription.mother.birth_place }}</dd>
+      </dl>
+    </div>
+
+    <div>
+      <dl>
+        <dt style="text-align:left; flex-basis: 46%; padding:40px 10px 4px 0;">Langue maternelle ou uselle de l'élève : </dt>
+        <dd style="text-align:left; flex-basis: 54%"></dd>
+        <dt style="text-align:left; flex-basis: 62%; padding:15px 10px 4px 0;">Autres informations que le chef de famille juge utiles : </dt>
+        <dd style="text-align:left; flex-basis: 38%"></dd>
+        <dd style="padding-top:30px;"></dd>
+      </dl>
+    </div>
+
+    <h3 style="text-align:center; padding-top:100px">Signature : </h3>
+
+    
+    <!--------------------------------------------------------------------------------------------------------------------------------------------------------->
+    <!--                                                             Curriculum scolaire                                                                     -->
+    <!--------------------------------------------------------------------------------------------------------------------------------------------------------->
+    
+    <h2 style="page-break-before: always ; text-align:center">Curriculum scolaire</h2>
+
+
+    <div style="display:flex; width:100%">
+      <div style="padding:10px 0 50px 0; flex-grow:1">
+        <div style="display:flex; align-items:center">
+          <div><h3 style="margin:0;">{{ subscription.student.last_name }}</h3></div>
+          <div style="text-align:right; flex-grow: 1">
+              {{ subscription.study_year }}
+              {{ subscription.study_option.form.form }}
+              {{ subscription.study_option.channel.channel }} 
+              {{ subscription.study_option.classe }}</div>        
+        </div>
+        <div style="display:flex; align-items:center">
+          <div><h3 style="margin:0;">{{ subscription.student.first_name }}</h3></div>
+          <div style="text-align:right; flex-grow: 1">Matricule : {{ matricule }}</div>
+        </div>
+      </div>
+      <img src="/static/img/donbosco.png" style="width:80px; padding:0 0 10px 50px;"/>
+    </div>
+
+    <table cellspacing="0" border="0" style="border-collapse: collapse">
+      <colgroup width="62"></colgroup>
+      <colgroup width="65"></colgroup>
+      <colgroup width="85"></colgroup>
+      <colgroup width="113"></colgroup>
+      <colgroup width="103"></colgroup>
+      <colgroup width="116"></colgroup>
+     
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center; width:80px" valign=middle colspan=2 height="40"><font face="Liberation Serif">Année<br/>scolaire</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center; width:60px" valign=middle><font face="Liberation Serif">Section </font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center; width:100%" valign=middle><font face="Liberation Serif">Ecole fréquentée<br/>(nom+ adresse) </font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center; width:120px" valign=middle><font face="Liberation Serif">Langue<br/>d'enseignement </font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center; width:120px" valign=middle><font face="Liberation Serif">Commune<br/>de résidence<br/>de l'élève </font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">1ère prim</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">2ème prim</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">3ème prim</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">4ème prim</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">5ème prim</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">6ème prim</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">1ère<br/>sec</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">2ème sec</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">3ème sec</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">4ème sec</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">5ème sec</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif">6ème sec</font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif"></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif"></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+      <tr style="height: 3em">
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" height="17" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000; text-align:center;" align="left"><font face="Liberation Serif"></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+        <td style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; border-left: 1px solid #000000; border-right: 1px solid #000000" align="left"><font face="Liberation Serif"><br></font></td>
+      </tr>
+    </table>
+    <h3 style="text-align:center; padding-top:20px">Signature : </h3>
+    {% endif %}
+    {% if subscription.trouble_response %}
+    <h3 style="page-break-before: always">DEMANDE D'AMÉNAGEMENTS RAISONNABLES</h3>
+    <dl>
+      <dt>Nom</dt>
+      <dd> {{ subscription.student.last_name }}</dd>
+      <dt>Prénom</dt>
+      <dd>{{ subscription.student.first_name }}</dd>
+      <dt>Année scolaire</dt>
+      <dd>{{ subscription.scholar_year }}</dd>
+      <dt>Classe</dt>
+      <dd></dd>
+    </dl>
+    <p>
+      Madame, Monsieur,
+    </p>
+    <p>
+      Ce document nous permet une communication efficace avec l’équipe pédagogique (actuelle et future). Il permet une mise en œuvre concrète et individuelle de l’aide que nous sommes en mesure d’apporter à l’élève dans le cadre d’aménagements raisonnables. 
+    </p>
+
+    <center>
+    <table width="708" cellpadding="7" cellspacing="0"  class="tocheck">
+      <col width="221"/>
+      <col width="457"/>
+      <tr>
+        <td width="221" height="42" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dysorthographie</font></font></font></p></li>
+          </ul>
+        </td>
+        <td width="457" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dysphasie</font></font></font></p></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td width="221" height="43" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dyslexie
+            </font></font></font>
+            </p></li>
+          </ul>
+        </td>
+        <td width="457" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Trouble
+            du spectre autistique</font></font></p></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td width="221" height="43" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dyscalculie</font></font></font></p></li>
+          </ul>
+        </td>
+        <td width="457" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Bégaiement
+            </font></font></font>
+            </p></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td width="221" height="43" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dysexécuti</font></font></font><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">on</font></font></p></li>
+          </ul>
+        </td>
+        <td width="457" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Daltonisme</font></font></font></p></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td width="221" height="43" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dysgraphie</font></font></font></p></li>
+          </ul>
+        </td>
+        <td width="457" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Haut
+            Potentiel Intellectuel (HP I)</font></font></font></p></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td width="221" height="43" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Dyspraxie</font></font></font></p></li>
+          </ul>
+        </td>
+        <td width="457" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Trouble
+            Déficitaire de l’Attention avec ou sans Hyperactivité
+            (TDA/H)</font></font></font></p></li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" width="692" height="61" style="border: 1px solid #000000; padding: 0cm 0.19cm">
+          <ul><li><p style="border: none; padding: 0cm"><font color="#000000"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Autre(s)&nbsp;:
+            </font></font></font>
+            </p></li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </center>
+  <p style="line-height: 100%; margin-bottom: 0cm; page-break-before: always"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt"><b>Dans
+  le cas où l’élève est issu d’une école d’enseignement
+  spécialisé :</b></font></font></p>
+  <p style="line-height: 108%; margin-bottom: 0.28cm"><a name="_heading=h.32yc54nimg1l"></a>
+  <br/>
+  <br/>
+  
+  </p>
+  <table width="718" cellpadding="7" cellspacing="0">
+    <col width="702"/>
+    <tr>
+      <td width="702" valign="top" style="background: transparent; border: 1.00pt solid #000000; padding: 0.18cm"><p style="orphans: 0; widows: 0; border: none; padding: 0cm">
+        <font face="Tahoma, serif"><font size="3" style="font-size: 12pt">Nom
+        de l’école d’enseignement spécialisé : </font></font>
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td width="702" valign="top" style="background: transparent; border: 1.00pt solid #000000; padding: 0.18cm"><p style="margin-bottom: 0.28cm"><a name="_heading=h.ifgsa75ekair"></a>
+        <font face="Tahoma, serif"><font size="3" style="font-size: 12pt">L’élève
+        était-il déjà en intégration ?            Oui    /    Non</font></font></p>
+        <p style="orphans: 0; widows: 0; border: none; padding: 0cm"><br/>
+  
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td width="702" valign="top" style="background: transparent; border: 1.00pt solid #000000; padding: 0.18cm"><p style="margin-bottom: 0.28cm"><a name="_heading=h.p3x6ez91s70m"></a>
+        <font face="Tahoma, serif"><font size="3" style="font-size: 12pt">Si
+        oui, de quel type ?       Permanente partielle   / 	Permanente
+        totale</font></font></p>
+        <p style="orphans: 0; widows: 0; border: none; padding: 0cm"><br/>
+  
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td width="702" valign="top" style="background: transparent; border: 1.00pt solid #000000; padding: 0.18cm"><p style="margin-bottom: 0.28cm"><a name="_heading=h.tddcdlmmhqzh"></a>
+        <font face="Tahoma, serif"><font size="3" style="font-size: 12pt">Avec
+        quel Pôle Territorial ?</font></font></p>
+        <p style="orphans: 0; widows: 0; border: none; padding: 0cm"><br/>
+  
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td width="702" valign="top" style="background: transparent; border: 1.00pt solid #000000; padding: 0.18cm"><p style="margin-bottom: 0.28cm"><a name="_heading=h.aifeojapgvq3"></a>
+        <font face="Tahoma, serif"><font size="3" style="font-size: 11pt">La
+        demande d’intégration partielle ou totale a-t-elle été
+        introduite ?          Oui    /    Non</font></font></p>
+        <p style="margin-bottom: 0.28cm"><a name="_heading=h.e7xz3mj330os"></a>
+        <font face="Tahoma, serif"><font size="3" style="font-size: 11pt">Si
+        non, prenez contact avec le Pôle Territorial Inclusif ou avec
+        l’école qui vous correspond pour bénéficier de l’intégration
+        :   </font></font>
+        </p>
+        <ul>
+          <li><p style="margin-bottom: 0cm"><a name="_heading=h.rzi7c9q4n2ep"></a>
+          <font face="Tahoma, serif"><font size="3" style="font-size: 11pt">Pôle
+          Territorial Inclusif : integration@pole-territorial-inclusif.be</font></font></p></li>
+        </ul>
+        <ul>
+          <li><p style="margin-bottom: 0cm"><a name="_heading=h.knq4maevmq3c"></a>
+          <font face="Tahoma, serif"><font size="3" style="font-size: 11pt">IRSA
+          : r.vaneeckhout@irsa.be</font></font></p></li>
+          <li><p style="margin-bottom: 0cm"><a name="_heading=h.13hhn5fcp1su"></a>
+          <font face="Tahoma, serif"><font size="3" style="font-size: 11pt">Ecole
+          intégrée : secretariat@lecoleintegree.be  </font></font>
+          </p></li>
+          <li><p><a name="_heading=h.ub3mojbwkfm3"></a><font face="Tahoma, serif"><font size="3" style="font-size: 11pt">Ecole
+          Escale (Area +): coordination.areaplus@ecole-escale.be</font></font></p></li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p style="margin-bottom: 0cm"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">Nous
+          nous engageons à communiquer, dans les plus brefs délais, une
+          copie du bilan établi par le spécialiste que nous avons
+          consulté.</font></font></p>
+          <p style="margin-bottom: 0cm"><br/>
+    
+          </p>
+          <p style="margin-bottom: 0cm"><br/>
+    
+          </p>
+          <p align="right" style="margin-bottom: 0cm"><font face="Tahoma, serif"><font size="3" style="font-size: 13pt"><u>Date
+          et signature de la/du représentant(e) légal(e)</u></font></font><font face="Tahoma, serif"><font size="3" style="font-size: 13pt">
+          :</font></font></p>
+      </td>
+    </tr>
+  </table>
+    {% endif %}
+  </body>
+</html>
